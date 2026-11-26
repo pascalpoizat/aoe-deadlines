@@ -59,12 +59,22 @@ codesign --force --sign - "$APP"
 
 case "$MODE" in
   --install)
-    DEST="$HOME/Applications/AoE Deadlines.app"
-    mkdir -p "$HOME/Applications"
+    # Replace the copy in /Applications if there is one (e.g. installed from the
+    # release zip), otherwise use ~/Applications. Keep a single copy so that
+    # macOS loads the widget from the build we just made.
+    SYS="/Applications/AoE Deadlines.app"
+    USR="$HOME/Applications/AoE Deadlines.app"
+    LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+    if [[ -d "$SYS" ]]; then DEST="$SYS"; OTHER="$USR"; else DEST="$USR"; OTHER="$SYS"; fi
     pkill -x AoEDeadlines 2>/dev/null || true
+    if [[ -d "$OTHER" ]]; then
+      "$LSREGISTER" -u "$OTHER" 2>/dev/null || true
+      rm -rf "$OTHER"
+    fi
+    mkdir -p "${DEST:h}"
     rm -rf "$DEST"
     cp -R "$APP" "$DEST"
-    /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$DEST"
+    "$LSREGISTER" -f "$DEST"
     pkill -x chronod 2>/dev/null || true   # make the widget host rescan extensions
     open "$DEST"
     echo "Installé dans $DEST"

@@ -34,7 +34,7 @@ Only Apple's Command Line Tools are needed (no Xcode):
 xcode-select --install          # once
 git clone https://github.com/pascalpoizat/aoe-deadlines.git
 cd aoe-deadlines
-./build.sh --install            # builds, installs in ~/Applications and launches the app
+./build.sh --install            # builds, installs and launches the app
 ```
 
 ## Usage
@@ -55,6 +55,9 @@ Deadlines are stored in `~/Library/Application Support/AoEDeadlines/deadlines.js
 | `Widget/AoEWidget.swift` | the widget (WidgetKit) |
 | `App/AoEApp.swift` | the companion app to manage deadlines (SwiftUI) |
 | `build.sh` | build without Xcode (`--install`, `--zip`) |
+
+`./build.sh --install` replaces the copy in `/Applications` if there is one (e.g. installed
+from the release zip), otherwise installs in `~/Applications`, so there is always a single copy.
 
 To publish a version: `git tag v1.1 && git push origin v1.1`. The GitHub Actions workflow
 builds the universal app and attaches it to a new release.
