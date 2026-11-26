@@ -35,6 +35,17 @@ struct Deadline: Codable, Identifiable, Hashable {
         return f.string(from: instant)
     }
 
+    /// Very short local time for the widget: "Fri 12:59" within the coming week,
+    /// "Dec 3 12:59" further away (machine's time zone).
+    func localCompact(from now: Date = .now) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US")
+        f.timeZone = .current
+        let soon = instant.timeIntervalSince(now) < 6 * 86400
+        f.setLocalizedDateFormatFromTemplate(soon ? "EEEHHmm" : "MMMdHHmm")
+        return f.string(from: instant).replacingOccurrences(of: ",", with: "")
+    }
+
     var localLabel: String {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US")

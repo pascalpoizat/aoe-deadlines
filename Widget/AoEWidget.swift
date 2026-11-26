@@ -74,23 +74,26 @@ struct DeadlineRow: View {
     }
 }
 
-/// Dense row for the small widget: title, then remaining time + local time.
-struct SmallRow: View {
+/// Row styled like the preview on the download page:
+/// title, then remaining time (colored) + local time.
+struct CardRow: View {
     let deadline: Deadline
     let now: Date
 
     var body: some View {
         let row = DeadlineRow(deadline: deadline, now: now, compact: false)
         VStack(alignment: .leading, spacing: 0) {
-            Text(deadline.title).font(.caption.weight(.semibold)).lineLimit(1)
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
+            Text(deadline.title)
+                .font(.system(size: 12, weight: .semibold))
+                .lineLimit(1).truncationMode(.tail)
+            HStack(alignment: .firstTextBaseline, spacing: 5) {
                 Text(Remaining.text(until: deadline.instant, from: now))
-                    .font(.system(.callout, design: .rounded).weight(.bold))
+                    .font(.system(size: 15, weight: .bold, design: .rounded))
                     .foregroundStyle(row.color)
                     .lineLimit(1)
-                Text(deadline.localShort)
+                Text(deadline.localCompact(from: now))
                     .font(.system(size: 9)).foregroundStyle(.secondary)
-                    .lineLimit(1).minimumScaleFactor(0.7)
+                    .lineLimit(1).minimumScaleFactor(0.8)
             }
         }
     }
@@ -105,46 +108,29 @@ struct AoEWidgetView: View {
         entry.deadlines.filter { $0.instant > entry.date }
     }
 
-    var maxRows: Int {
-        switch family {
-        case .systemLarge: return 7
-        case .systemMedium: return 3
-        default: return 3
-        }
-    }
+    var maxRows: Int { family == .systemLarge ? 7 : 3 }
 
     var body: some View {
         Group {
             if upcoming.isEmpty {
                 VStack(spacing: 6) {
-                    Image(systemName: "globe")
-                        .font(.title)
-                    Text("No upcoming deadline").font(.headline)
-                    Text("Add some in the AoE Deadlines app").font(.caption).foregroundStyle(.secondary)
+                    Image(systemName: "globe").font(.title2)
+                    Text("No upcoming deadline").font(.system(size: 12, weight: .semibold))
+                    Text("Add some in the AoE Deadlines app")
+                        .font(.system(size: 10)).foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 }
-            } else if family == .systemSmall && upcoming.count == 1 {
-                DeadlineRow(deadline: upcoming[0], now: entry.date, compact: true)
-            } else if family == .systemSmall {
-                VStack(alignment: .leading, spacing: 5) {
-                    ForEach(upcoming.prefix(3)) { d in
-                        SmallRow(deadline: d, now: entry.date)
-                    }
-                    Spacer(minLength: 0)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 VStack(alignment: .leading, spacing: 6) {
-                    Label("Anywhere on Earth", systemImage: "globe")
-                        .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                     ForEach(upcoming.prefix(maxRows)) { d in
-                        DeadlineRow(deadline: d, now: entry.date, compact: false)
+                        CardRow(deadline: d, now: entry.date)
                     }
                     Spacer(minLength: 0)
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }
-        .containerBackground(.fill.tertiary, for: .widget)
+        .containerBackground(.background, for: .widget)
     }
 }
 
