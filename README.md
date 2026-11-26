@@ -59,6 +59,18 @@ Deadlines are stored in `~/Library/Application Support/AoEDeadlines/deadlines.js
 To publish a version: `git tag v1.1 && git push origin v1.1`. The GitHub Actions workflow
 builds the universal app and attaches it to a new release.
 
+## How this project was made
+
+This project was developed with [Claude Code](https://claude.com/claude-code)
+(Anthropic, model Claude Opus 5.5) through conversational prompting. The author described
+the goal and successive changes in natural language; Claude wrote the code, the build
+script, the release workflow, the download page and this README. The author reviewed,
+tested the app on their own Mac and made the design and release decisions.
+
+All the code in this repository was written with Claude, including the commits of
+v1.0 and v1.1, which do not carry the trailer. Later commits carry a
+`Co-Authored-By: Claude …` trailer.
+
 ## License
 
 MIT
