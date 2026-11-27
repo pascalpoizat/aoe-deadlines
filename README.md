@@ -40,7 +40,10 @@ cd aoe-deadlines
 ## Usage
 
 1. In the **AoE Deadlines** app, add your deadlines: name, date as announced (AoE),
-   time (23:59 by default). You can then quit the app.
+   time (23:59 by default). Use the pencil to change a deadline (e.g. when it is
+   extended), the trash to delete it. Upcoming deadlines are listed soonest first, then
+   past ones most recent first; **Delete all past** clears the latter. You can then close
+   the window, which quits the app.
 2. Swipe left from the right edge of the trackpad → **Edit Widgets** → search for
    "AoE" → pick a size.
 

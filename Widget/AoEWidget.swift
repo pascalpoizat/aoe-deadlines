@@ -126,6 +126,13 @@ struct AoEWidgetView: View {
                         CardRow(deadline: d, now: entry.date)
                     }
                     Spacer(minLength: 0)
+                    if upcoming.count > maxRows {
+                        // Some upcoming deadlines don't fit: show "shown/total".
+                        Text("\(maxRows)/\(upcoming.count)")
+                            .font(.system(size: 9, weight: .medium)).monospacedDigit()
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                    }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
